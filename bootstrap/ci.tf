@@ -25,7 +25,7 @@ data "aws_iam_policy_document" "ci_plan_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:imane-ait/fleetops-aws:pull_request"]
+      values   = ["repo:imane-ait@239351273/fleetops-aws@1498009186:pull_request"]
     }
   }
 }
