@@ -17,3 +17,18 @@ output "sg_app_id" {
 output "sg_db_id" {
   value = module.security.sg_db_id
 }
+
+output "ec2_public_ip" {
+  value = module.compute.public_ip
+}
+
+output "ssh_command" {
+  value = "ssh -i ~/.ssh/fleetops_ed25519 ubuntu@${module.compute.public_ip}"
+}
+output "db_endpoint" {
+  value = module.database.endpoint
+}
+
+output "db_secret_arn" {
+  value = module.database.master_user_secret_arn
+}

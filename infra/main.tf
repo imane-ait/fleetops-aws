@@ -22,3 +22,20 @@ module "security" {
   vpc_id      = module.network.vpc_id
   admin_cidr  = var.admin_cidr
 }
+
+module "compute" {
+  source = "../modules/compute"
+
+  name_prefix        = "fleetops"
+  subnet_id          = module.network.public_subnet_ids["a"]
+  security_group_ids = [module.security.sg_app_id]
+  public_key         = var.ssh_public_key
+}
+
+module "database" {
+  source = "../modules/database"
+
+  name_prefix        = "fleetops"
+  private_subnet_ids = values(module.network.private_subnet_ids)
+  security_group_ids = [module.security.sg_db_id]
+}
