@@ -1,24 +1,24 @@
 resource "aws_default_security_group" "default" {
-  vpc_id = aws_vpc.main.id
-  tags   = { Name = "fleetops-default-locked" }
+  vpc_id = var.vpc_id
+
+  tags = { Name = "${var.name_prefix}-default-locked" }
 }
 
 resource "aws_security_group" "app" {
-  name        = "fleetops-app"
+  name        = "${var.name_prefix}-app"
   description = "EC2 app host: SSH from admin only, egress restricted"
-  vpc_id      = aws_vpc.main.id
-  tags        = { Name = "fleetops-sg-app" }
+  vpc_id      = var.vpc_id
+
+  tags = { Name = "${var.name_prefix}-sg-app" }
 }
 
 resource "aws_security_group" "db" {
-  name        = "fleetops-db"
+  name        = "${var.name_prefix}-db"
   description = "RDS: PostgreSQL from the app SG only, no egress"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = var.vpc_id
 
-  tags = { Name = "fleetops-sg-db" }
+  tags = { Name = "${var.name_prefix}-sg-db" }
 }
-
-# --- Rules: SG app ----------------------------------------------------
 
 resource "aws_vpc_security_group_ingress_rule" "app_ssh_admin" {
   security_group_id = aws_security_group.app.id
@@ -49,8 +49,6 @@ resource "aws_vpc_security_group_egress_rule" "app_to_db" {
   referenced_security_group_id = aws_security_group.db.id
 }
 
-# --- Rules: SG db -----------------------------------------------------
-
 resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
   security_group_id            = aws_security_group.db.id
   description                  = "PostgreSQL from app SG only"
@@ -59,5 +57,3 @@ resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
   to_port                      = 5432
   referenced_security_group_id = aws_security_group.app.id
 }
-
-  

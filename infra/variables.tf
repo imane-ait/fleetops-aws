@@ -7,3 +7,13 @@ variable "admin_cidr" {
     error_message = "admin_cidr must be a single IP in CIDR form, e.g. 203.0.113.10/32."
   }
 }
+
+variable "ssh_public_key" {
+  description = "SSH public key (OpenSSH format) for the EC2 ubuntu user"
+  type        = string
+
+  validation {
+    condition     = startswith(var.ssh_public_key, "ssh-ed25519 ")
+    error_message = "ssh_public_key must be an ed25519 public key (starts with 'ssh-ed25519 ')."
+  }
+}
