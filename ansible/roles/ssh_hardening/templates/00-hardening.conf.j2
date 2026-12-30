@@ -1,0 +1,17 @@
+# {{ ansible_managed }}
+# SSH hardening for {{ inventory_hostname }}
+
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+
+MaxAuthTries {{ ssh_max_auth_tries }}
+LoginGraceTime {{ ssh_login_grace_time }}
+AllowUsers {{ ssh_allowed_users | join(' ') }}
+
+X11Forwarding no
+AllowAgentForwarding no
+
+ClientAliveInterval 300
+ClientAliveCountMax 2

@@ -1,0 +1,46 @@
+---
+- name: Create the k3s config directory
+  ansible.builtin.file:
+    path: /etc/rancher/k3s
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Write the k3s config (contains the cluster token)
+  ansible.builtin.template:
+    src: config.yaml.j2
+    dest: /etc/rancher/k3s/config.yaml
+    owner: root
+    group: root
+    mode: "0600"
+  diff: false
+  notify: Restart k3s
+
+- name: Download the k3s install script
+  ansible.builtin.get_url:
+    url: https://get.k3s.io
+    dest: "{{ k3s_install_script }}"
+    mode: "0700"
+
+- name: Install k3s (only if not installed yet)
+  ansible.builtin.command:
+    cmd: "{{ k3s_install_script }}"
+    creates: /usr/local/bin/k3s
+  environment:
+    INSTALL_K3S_CHANNEL: "{{ k3s_channel }}"
+
+- name: Ensure k3s is enabled and running
+  ansible.builtin.service:
+    name: k3s
+    enabled: true
+    state: started
+
+- name: Wait for the node to be Ready
+  ansible.builtin.command:
+    cmd: k3s kubectl get node {{ inventory_hostname }} --no-headers
+  register: k3s_node
+  until: "' Ready' in k3s_node.stdout"
+  retries: 20
+  delay: 6
+  changed_when: false
