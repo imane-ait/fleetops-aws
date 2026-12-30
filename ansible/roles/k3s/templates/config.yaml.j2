@@ -1,0 +1,5 @@
+# {{ ansible_managed }}
+token: "{{ k3s_token }}"
+write-kubeconfig-mode: "0600"
+secrets-encryption: true
+node-name: "{{ inventory_hostname }}"
