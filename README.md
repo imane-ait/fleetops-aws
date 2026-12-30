@@ -160,3 +160,5 @@ The Ansible Vault password lives outside the repository (`~/.ansible/fleetops-va
 - **No high availability** — single EC2, single-AZ RDS (`deletion_protection = false`, `skip_final_snapshot = true` because the lab is destroyed every session; the opposite in production).
 - **Drift on unmanaged rules** — add AWS Config rules (`restricted-common-ports`) and a scheduled `terraform plan`.
 - **Deploy FleetOps on k3s** — container image from Project 1, DB connection to RDS via a Kubernetes Secret.
+
+Full write-ups (symptom, hypotheses, root cause, lesson): [`docs/ENGINEERING_JOURNAL.md`](docs/ENGINEERING_JOURNAL.md)
